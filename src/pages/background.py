@@ -10,11 +10,11 @@ from pages.base import Page
 
 # ------------------------------------------------------------------ BACKGROUND
 class BackgroundPage(Page):
-    TERMS = [("Total", "Total units of each resource type in the whole system"),
+    TERMS = [("Total Resources", "Total units of each resource type in the whole system"),
              ("Allocation", "Resources each process is holding right now"),
              ("Max", "The most each process may ever need"),
              ("Need", "Max - Allocation : what a process still needs to finish"),
-             ("Available", "Total - sum of Allocation : free units right now"),
+             ("Available", "Total Resources - Total Allocated : free units right now"),
              ("Work", "A temporary copy of Available used during the safety check")]
 
     CONCEPTS = [

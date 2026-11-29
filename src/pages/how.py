@@ -11,7 +11,7 @@ from pages.base import Page
 # ------------------------------------------------------------------ HOW IT WORKS
 class HowPage(Page):
     STEPS = [
-        ("1", "Input", "Enter the Total resources, then the Allocation and Max matrix of every "
+        ("1", "Input", "Enter the Total Resources, then the Allocation and Max matrix of every "
                        "process. Or load the Problem 1 sample.", "Step1"),
         ("2", "Compute", "The program calculates Need = Max - Allocation and "
                          "Available = Total Resources - Total Allocated.", "Step2"),

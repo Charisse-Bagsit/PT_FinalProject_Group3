@@ -65,7 +65,7 @@ class SimPage(Page):
         RoundButton(btns, "Step-by-Step", lambda: self.solve(True), width=215, height=48,
                     font=F(12, True)).pack(side="right")
 
-        # ---- scrollable area: Total + Allocation + Max (scrolls when many processes/resources)
+        # ---- scrollable area: Total Resources + Allocation + Max (scrolls when many processes/resources)
         self._scroll_wrap = tk.Frame(b, bg=WHITE)
         self._scroll_wrap.pack(fill="both", expand=True)
         self._scroll_wrap.grid_columnconfigure(0, weight=1)
@@ -100,7 +100,7 @@ class SimPage(Page):
         tk.Label(top, text="Need Matrix & Finish Status", font=F_HEADING(14), fg=HOT, bg=WHITE).pack(side="left")
         self.avail_lbl = tk.Label(top, text="Available: -", font=F(13, True), bg=WHITE)
         self.avail_lbl.pack(side="right")
-        tk.Label(rb, text="Need = Max − Allocation     |     Available = Total Resources − Total Allocated",
+        tk.Label(rb, text="Need = Max − Allocation     |     Available = Total Resources − Sum of Allocation",
                  font=F_BODY(10), fg=MUTED, bg=WHITE).pack(anchor="w")
 
         f1, self.tree1 = make_tree(rb, [
@@ -228,11 +228,12 @@ class SimPage(Page):
         pad_y = 3 if (n > 4 or compact) else 6
         ipad_y = 3 if (n > 4 or compact) else 6
 
-        # ---- Total row
+        # ---- Total Resources row
         tf = self.total_frame
-        tf.grid_columnconfigure(0, minsize=46 if compact else 54)
-        tk.Label(tf, text="Total", font=F(10 if compact else 11, True), bg=WHITE,
-                 anchor="w").grid(row=0, column=0, rowspan=2, sticky="w")
+        tf.grid_columnconfigure(0, minsize=78 if compact else 98)
+        tk.Label(tf, text="Total\nResources" if compact else "Total Resources",
+                 font=F(9 if compact else 10, True), bg=WHITE,
+                 anchor="w", justify="left").grid(row=0, column=0, rowspan=2, sticky="w")
         self.total_entries = []
         for j, name in enumerate(self.res_names):
             tf.grid_columnconfigure(j + 1, weight=1)
@@ -354,7 +355,7 @@ class SimPage(Page):
 
     def read_inputs(self):
         try:
-            total = self._read([self.total_entries], "Total")[0]
+            total = self._read([self.total_entries], "Total Resources")[0]
             alloc = self._read(self.alloc_entries, "Allocation")
             maxm = self._read(self.max_entries, "Max")
             for i in range(len(alloc)):
@@ -364,7 +365,7 @@ class SimPage(Page):
             for j, used in enumerate(sum(col) for col in zip(*alloc)):
                 if used > total[j]:
                     raise ValueError(f"Resource {self.res_names[j]}: allocated {used} is more than "
-                                     f"the Total {total[j]}.")
+                                     f"the Total Resources {total[j]}.")
         except ValueError as err:
             messagebox.showerror("Check your input", str(err))
             return None
