@@ -14,17 +14,18 @@ class HowPage(Page):
         ("1", "Input", "Enter the Total resources, then the Allocation and Max matrix of every "
                        "process. Or load the Problem 1 sample.", "Step1"),
         ("2", "Compute", "The program calculates Need = Max - Allocation and "
-                         "Available = Total - Allocated.", "Step2"),
+                         "Available = Total Resources - Total Allocated.", "Step2"),
         ("3", "Safety Check", "Work starts as Available. A process with Need ≤ Work can finish "
                               "and gives its Allocation back to Work.", "Step3"),
         ("4", "Verdict", "If every process finishes, the state is SAFE and the safe sequence is "
                          "shown. Otherwise it is UNSAFE.", "Step4"),
     ]
     FORMULAS = [
+        ("Total Allocated = Sum of Allocation", "Total units currently held by all processes"),
+        ("Available = Total Resources - Total Allocated", "Resources currently free"),
         ("Need = Max - Allocation", "Resources still needed by a process"),
-        ("Available = Total - Allocated", "Resources currently free"),
+        ("Work = Work + Allocation", "Resources released by a finished process"),
         ("Need ≤ Work", "Rule for checking if a process can finish"),
-        ("New Work = Work + Allocation", "Resources released by a finished process"),
     ]
 
     def __init__(self, parent, app):
@@ -46,7 +47,7 @@ class HowPage(Page):
             self._step_card(row, i, num, title, desc, img_path)
 
         # 2. Important Formulas Card (Custom Centered Two-Column Grid)
-        card = Card(self, height=255, width=10, pad=16)
+        card = Card(self, height=285, width=10, pad=16)
         card.pack(fill="x", padx=36, pady=(6, 8))
 
         tk.Label(card.body, text="Important Formulas", font=F_HEADING(15), fg=HOT, bg=WHITE).pack(anchor="center", pady=(0, 10))
@@ -63,7 +64,7 @@ class HowPage(Page):
         tk.Label(tbl_border, text="Meaning", font=F(10, True), fg=BLACK, bg=LIGHT,
                  pady=7, anchor="center", justify="center").grid(row=0, column=1, sticky="nsew", pady=(0, 1))
 
-        # Table Rows (Lahat ng 4 formulas kita, may vertical divider, at naka-center)
+        # Table Rows (Lahat ng 5 formulas kita, may vertical divider, at naka-center)
         for r_idx, (formula, meaning) in enumerate(self.FORMULAS, start=1):
             row_bg = WHITE if r_idx % 2 == 1 else SOFT
             bottom_pad = 0 if r_idx == len(self.FORMULAS) else 1
