@@ -100,7 +100,7 @@ class SimPage(Page):
         tk.Label(top, text="Need Matrix & Finish Status", font=F_HEADING(14), fg=HOT, bg=WHITE).pack(side="left")
         self.avail_lbl = tk.Label(top, text="Available: -", font=F(13, True), bg=WHITE)
         self.avail_lbl.pack(side="right")
-        tk.Label(rb, text="Need = Max − Allocation     |     Available = Total Resources − Sum of Allocation",
+        tk.Label(rb, text="Need = Max − Allocation     |     Available = Total Resources − Total Allocated",
                  font=F_BODY(10), fg=MUTED, bg=WHITE).pack(anchor="w")
 
         f1, self.tree1 = make_tree(rb, [
