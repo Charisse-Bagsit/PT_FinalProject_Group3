@@ -256,9 +256,9 @@ class SimPage(Page):
                 mf.grid_columnconfigure(m + 2 + j, weight=1)
             mf.grid_columnconfigure(m + 1, minsize=18)
 
-            tk.Label(mf, text="Allocation", font=F(11, True), bg=WHITE).grid(
+            tk.Label(mf, text="Allocation Matrix", font=F(11, True), bg=WHITE).grid(
                 row=0, column=1, columnspan=m, pady=(2, 2))
-            tk.Label(mf, text="Max", font=F(11, True), bg=WHITE).grid(
+            tk.Label(mf, text="Max Matrix", font=F(11, True), bg=WHITE).grid(
                 row=0, column=m + 2, columnspan=m, pady=(2, 2))
 
             for j, name in enumerate(self.res_names):
